@@ -1,0 +1,79 @@
+<!-- Basics -->
+<html>
+  <head>
+    <title>First HTML</title>
+  </head>
+  <body>
+    <h1>Heading 1</h1>
+    <h2>Heading 2</h2>
+    <h3>Heading 3</h3>
+    <h4>Heading 4</h4>
+    <h5>Heading 5</h5>
+    <h6>Heading 6</h6>
+
+    <ul>
+      <li>learn JavaScript</li>
+      <li>learn ReactJS</li>
+      <li>learn DSA</li>
+      <li>learn NodeJS</li>
+    </ul>
+
+    <ol type="I" start="3">
+      <li>learn JavaScript</li>
+      <li>learn ReactJS</li>
+      <li>learn DSA</li>
+      <li>learn NodeJS</li>
+    </ol>
+
+    <input type="text" placeholder="Enter Email" id="username" />
+    <input type="password" placeholder="Enter Password" id="password" />
+    <input type="text" placeholder="Enter Name" id="name" />
+    <input type="button" value="submit" id="18" />
+    <input type="checkbox" />
+    <input type="radio" />
+    <input type="date" />
+    <input type="time" />
+    <input type="datetime-local" />
+    <input type="file" />
+
+    <form action=" http://localhost:1818/register" method="post">
+      <input type="email" placeholder="email" required name="email" />
+      <input type="password" placeholder="password" name="password" />
+      <!-- <input type="file" accept="image/*" name="image"> -->
+      <input type="submit" />
+    </form>
+  </body>
+  <script>
+    document.getElementById("18").addEventListener("click", async (event) => {
+      console.log("button clicked");
+      let usernameElement = document.getElementById("username");
+      let email = usernameElement.value;
+      console.log(email);
+      let nameElement = document.getElementById("name");
+      let name = nameElement.value;
+      console.log(name);
+      let passwordElement = document.getElementById("password");
+      let password = passwordElement.value;
+      console.log(password);
+      try {
+        const res = await fetch("http://127.0.0.1:1818/users/register", {
+          method: "POST",
+          body: JSON.stringify({ password, name, email }),
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+          },
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          alert(`Request Failed with message ${err.message}`);
+          return;
+        }
+        alert(`Registration Successful for ${email}`);
+      } catch (error) {
+        console.error(error);
+        alert(`Request Failed with message ${err.message}`);
+      }
+    });
+  </script>
+</html>
